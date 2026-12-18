@@ -72,6 +72,29 @@
   .entry ul { padding-left: 1.1em; margin: 0; }
   .entry li { margin: 2px 0; }
   .entry .label { font-weight: 500; }
+
+  /* 卡片元件：只用於獨立條目（茶種、趨勢、客群、茶具店） */
+  #types .entry, #sales .entry, #audience .entry, #shops .entry {
+    height: 100%;
+    background: #F6F5EF;
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--ink);
+    border-radius: 6px;
+    padding: 20px 22px 22px;
+  }
+  #types .entry h3, #audience .entry h3, #shops .entry h3 { font-size: 1.15rem; }
+  #shops .entry { border-top-color: var(--leaf); }
+  /* 茶種卡片的色條對應發酵程度 */
+  #types .row > div:nth-child(1) .entry { border-top-color: var(--leaf); }
+  #types .row > div:nth-child(2) .entry { border-top-color: #9DB685; }
+  #types .row > div:nth-child(3) .entry { border-top-color: #D8C46E; }
+  #types .row > div:nth-child(4) .entry { border-top-color: var(--oolong); }
+  #types .row > div:nth-child(5) .entry { border-top-color: var(--black-tea); }
+  #types .row > div:nth-child(6) .entry { border-top-color: var(--liquor); }
+  #types .row > div:nth-child(7) .entry { border-top-color: var(--ink-soft); }
+  @media (hover: hover) {
+    #types .entry:hover, #audience .entry:hover, #shops .entry:hover { box-shadow: 0 4px 14px rgba(30, 42, 34, .08); }
+  }
   .shop-name { font-weight: 500; }
   .shop-meta { color: var(--ink-soft); font-size: .92rem; }
   .map-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: .92rem; }
