@@ -1,14 +1,491 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>茶葉全景導覽｜茶種・茶源・銷售・客群分析</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root { --tea: #4d6b3d; --tea-dark: #2f4526; --gold: #b98b3c; --clay: #8a4b2d; }
+  body { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; color: #2b2a24; }
+  .navbar-brand, .section-title { color: var(--tea-dark); }
+  .section-title { border-left: 6px solid var(--gold); padding-left: 14px; font-weight: 700; }
+  section { scroll-margin-top: 72px; }
+  .btn-tea { background: var(--tea); color: #fff; border: none; }
+  .btn-tea:hover { background: var(--tea-dark); color: #fff; }
+  .text-clay { color: var(--clay) !important; }
+  .tag { background: #e8efe0; color: var(--tea-dark); }
+
+  /* 大圖輪播 */
+  .hero-carousel .carousel-item { height: 80vh; min-height: 420px; }
+  .hero-carousel .slide-bg {
+    width: 100%; height: 100%; background-size: cover; background-position: center;
+  }
+  .hero-carousel .slide-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(20,32,16,.75), rgba(20,32,16,.15));
+    display: flex; align-items: center;
+  }
+  .hero-carousel .carousel-caption { position: static; text-align: left; color: #fff; }
+  .hero-carousel .carousel-caption h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; }
+  .hero-carousel .carousel-caption p { font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 560px; }
+  .hero-carousel .carousel-control-prev, .hero-carousel .carousel-control-next { width: 8%; }
+  .hero-carousel .carousel-indicators [data-bs-target] { width: 12px; height: 12px; border-radius: 50%; }
+
+  /* 各輪播圖的底色（可替換成實際照片 URL） */
+  .bg-slide-1 { background: linear-gradient(135deg, #2f4526, #6f9a4f 55%, #c8d8a0); }
+  .bg-slide-2 { background: linear-gradient(135deg, #3c2a20, #8a4b2d 55%, #d9a86c); }
+  .bg-slide-3 { background: linear-gradient(135deg, #1f3a3a, #4d7c6f 55%, #cfe3d4); }
+
+  .card-tea { border: 1px solid #e3dccb; border-radius: 14px; background: #fffdf7; }
+  .card-tea:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  .persona-meta { font-size: .9rem; color: #6b6758; }
+  .fit-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+  .fit-high { background: var(--tea); }
+  .fit-mid { background: var(--gold); }
+  .fit-low { background: #cfc8b5; }
+  .spectrum { height: 14px; border-radius: 8px; background: linear-gradient(90deg, #9fc27f, #d8c46a, #d89a4a, #8a4b2d, #3c2a20); }
+  .spectrum-labels { font-size: .85rem; color: #6b6758; }
+  .step-num {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--tea); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+  }
+  footer { background: var(--tea-dark); color: #e8efe0; }
+</style>
 </head>
+<body class="bg-light">
 
-<body>
+<!-- 導覽列 -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#top">🍵 茶葉全景導覽</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="切換選單">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#types">茶種總覽</a></li>
+        <li class="nav-item"><a class="nav-link" href="#origins">茶源產地</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sales">銷售狀況</a></li>
+        <li class="nav-item"><a class="nav-link" href="#audience">客群分析</a></li>
+        <li class="nav-item"><a class="nav-link" href="#match">客群×茶種</a></li>
+        <li class="nav-item"><a class="nav-link" href="#brew">沖泡溫度</a></li>
+        <li class="nav-item"><a class="nav-link" href="#methods">沖泡方式</a></li>
+        <li class="nav-item"><a class="nav-link" href="#action">行動建議</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
 
+<!-- 大圖輪播 -->
+<header id="top">
+  <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第 1 張"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="第 2 張"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="第 3 張"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="slide-bg bg-slide-1"></div>
+        <div class="slide-overlay">
+          <div class="container">
+            <div class="carousel-caption">
+              <h2>茶葉全景導覽</h2>
+              <p>從茶種、茶源產地到客群分析，一頁看懂茶葉市場的完整面貌。</p>
+              <a href="#types" class="btn btn-light btn-lg mt-3">開始探索</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="slide-bg bg-slide-2"></div>
+        <div class="slide-overlay">
+          <div class="container">
+            <div class="carousel-caption">
+              <h2>六大茶類，一念之間的發酵</h2>
+              <p>由綠茶到黑茶，發酵程度決定了每一杯茶的香氣與口感。</p>
+              <a href="#types" class="btn btn-light btn-lg mt-3">認識茶種</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="slide-bg bg-slide-3"></div>
+        <div class="slide-overlay">
+          <div class="container">
+            <div class="carousel-caption">
+              <h2>找到最適合的那一群人</h2>
+              <p>依生活型態拆解五大客群，對應最合適的茶種與行銷切入點。</p>
+              <a href="#audience" class="btn btn-light btn-lg mt-3">查看客群</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">上一張</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">下一張</span>
+    </button>
+  </div>
+</header>
+
+<main class="container py-5">
+
+  <!-- 一、茶種總覽 -->
+  <section id="types" class="mb-5">
+    <h2 class="section-title mb-2">一、茶種總覽</h2>
+    <p class="text-secondary mb-4">茶葉的差異主要來自「發酵程度（氧化程度）」與製程。由淺到深大致如下：</p>
+    <div class="spectrum"></div>
+    <div class="d-flex justify-content-between spectrum-labels mt-2 flex-wrap gap-2">
+      <span>不發酵（綠・白）</span><span>輕發酵（黃）</span><span>半發酵（烏龍）</span><span>全發酵（紅茶）</span><span>後發酵（黑茶）</span>
+    </div>
+
+    <div class="row g-4 mt-1">
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-tea h-100 p-3">
+          <span class="badge tag mb-2 align-self-start">不發酵</span>
+          <h3 class="h5 text-clay">綠茶</h3>
+          <ul class="text-secondary small mb-0">
+            <li>代表：龍井、碧螺春、煎茶</li><li>風味清爽、帶鮮爽或豆香</li><li>市場最廣，適合日常飲用</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-tea h-100 p-3">
+          <span class="badge tag mb-2 align-self-start">輕發酵</span>
+          <h3 class="h5 text-clay">白茶</h3>
+          <ul class="text-secondary small mb-0">
+            <li>代表：白毫銀針、白牡丹</li><li>工序簡單、口感溫和甘甜</li><li>具收藏與送禮價值</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-tea h-100 p-3">
+          <span class="badge tag mb-2 align-self-start">輕發酵</span>
+          <h3 class="h5 text-clay">黃茶</h3>
+          <ul class="text-secondary small mb-0">
+            <li>代表：君山銀針、蒙頂黃芽</li><li>製程含「悶黃」，產量稀少</li><li>屬小眾精品，認知度較低</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-tea h-100 p-3">
+          <span class="badge tag mb-2 align-self-start">半發酵</span>
+          <h3 class="h5 text-clay">烏龍茶</h3>
+          <ul class="text-secondary small mb-0">
+            <li>代表：鐵觀音、凍頂、東方美人</li><li>香氣層次豐富，花果香明顯</li><li>台灣茶飲與高山茶的核心品項</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-tea h-100 p-3">
+          <span class="badge tag mb-2 align-self-start">全發酵</span>
+          <h3 class="h5 text-clay">紅茶</h3>
+          <ul class="text-secondary small mb-0">
+            <li>代表：祁門紅茶、阿薩姆、錫蘭紅茶</li><li>口感醇厚，適合加奶或調飲</li><li>國際流通量大，茶飲業主力</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-tea h-100 p-3">
+          <span class="badge tag mb-2 align-self-start">後發酵</span>
+          <h3 class="h5 text-clay">黑茶</h3>
+          <ul class="text-secondary small mb-0">
+            <li>代表：普洱（生茶・熟茶）、六堡茶</li><li>越陳越有價值，有收藏市場</li><li>熟茶口感溫潤，適合養生型消費者</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-tea h-100 p-3">
+          <span class="badge tag mb-2 align-self-start">非茶類</span>
+          <h3 class="h5 text-clay">花草茶／調和茶</h3>
+          <ul class="text-secondary small mb-0">
+            <li>代表：洋甘菊、玫瑰、薄荷、枸杞紅棗</li><li>不含茶樹葉，常以無咖啡因為賣點</li><li>與茶葉市場高度重疊，是入門品項</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、茶源產地 -->
+  <section id="origins" class="mb-5">
+    <h2 class="section-title mb-2">二、茶源產地</h2>
+    <p class="text-secondary mb-4">產地決定風土與價格帶。以下為常見產區的定位摘要，實際產量與價格需以最新資料為準。</p>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle bg-white rounded overflow-hidden">
+        <thead class="table-success">
+          <tr><th>產地</th><th>主要茶種</th><th>風味特色</th><th>市場定位</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>福建武夷山・安溪</td><td>岩茶、烏龍、紅茶</td><td>岩韻明顯，花果與焙火香</td><td>中高價位、禮品與收藏</td></tr>
+          <tr><td>浙江杭州・西湖</td><td>龍井、綠茶</td><td>鮮爽、豆香，外銷知名</td><td>高端綠茶、伴手禮</td></tr>
+          <tr><td>雲南普洱・西雙版納</td><td>普洱（生・熟）、滇紅</td><td>熟茶醇厚，生茶變化大</td><td>收藏與養生市場</td></tr>
+          <tr><td>臺灣高山產區（阿里山、梨山等）</td><td>高山烏龍、東方美人</td><td>蜜香、清香，產地辨識度高</td><td>精品茶與觀光茶</td></tr>
+          <tr><td>臺灣中低海拔（凍頂、南投一帶）</td><td>凍頂烏龍、包種</td><td>焙火與韻味穩定</td><td>大眾化、通路廣</td></tr>
+          <tr><td>印度大吉嶺・阿薩姆</td><td>紅茶</td><td>大吉嶺清雅、阿薩姆濃厚</td><td>茶飲業原料、調飲</td></tr>
+          <tr><td>斯里蘭卡（錫蘭）</td><td>紅茶、綠茶</td><td>明亮、風味穩定</td><td>袋茶與茶包市場</td></tr>
+          <tr><td>日本（靜岡・宇治）</td><td>煎茶、抹茶、玉露</td><td>鮮甜與海苔香，抹茶為重點品項</td><td>抹茶甜點、日式茶文化</td></tr>
+          <tr><td>肯亞</td><td>紅茶（CTC 製）</td><td>濃烈、適合調飲</td><td>大宗原料、袋茶</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-warning mt-3 mb-0">
+      <strong>產地規劃重點：</strong>臺灣產地在「在地故事與可溯源性」上有優勢；國際大宗產區則以穩定供貨與成本取勝。建議形成「精品自產＋大宗調飲原料」雙軌結構。
+    </div>
+  </section>
+
+  <!-- 三、銷售狀況 -->
+  <section id="sales" class="mb-5">
+    <h2 class="section-title mb-2">三、銷售狀況</h2>
+    <p class="text-secondary mb-4">以下從「通路」與「趨勢」兩個角度整理市場結構。具體金額與成長率屬於需持續追蹤的數據，請於正式版本前補入最新來源。</p>
+
+    <h3 class="h5 text-clay mb-3">銷售通路結構</h3>
+    <div class="table-responsive mb-4">
+      <table class="table align-middle bg-white rounded">
+        <thead class="table-success">
+          <tr><th>通路</th><th>優勢</th><th>挑戰</th><th>適合產品</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>線上電商・直播</td><td>觸及廣、可做訂閱與限量</td><td>價格透明、競爭激烈</td><td>入門茶包、禮盒、試飲組</td></tr>
+          <tr><td>實體茶行・茶空間</td><td>體驗佳、信任度高</td><td>坪效與人力成本高</td><td>高山茶、單欉、茶具</td></tr>
+          <tr><td>超商・量販通路</td><td>即買即得、曝光大</td><td>規格與價格受限</td><td>即飲茶、袋茶</td></tr>
+          <tr><td>茶飲連鎖・餐飲</td><td>大量穩定採購</td><td>議價壓力大、品牌需共構</td><td>紅茶、綠茶、烏龍基底</td></tr>
+          <tr><td>企業團購・節慶禮盒</td><td>客單價高、集中於節慶</td><td>季節性強、需提前備貨</td><td>精緻禮盒、白茶、普洱</td></tr>
+          <tr><td>旅遊・茶園觀光</td><td>體驗與話題性強</td><td>受天候與淡旺季影響</td><td>現採茶、製茶體驗</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h5 text-clay mb-3">主要趨勢觀察</h3>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3"><div class="card card-tea h-100 p-3"><h4 class="h6">精品化與可溯源</h4><p class="small text-secondary mb-0">消費者愈來愈重視產地、製茶師與採收季節，「看得見的來源」成為溢價基礎。</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="card card-tea h-100 p-3"><h4 class="h6">即飲與無糖</h4><p class="small text-secondary mb-0">茶飲品牌朝低糖、無糖與茶底升級發展，即飲茶品類持續競爭。</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="card card-tea h-100 p-3"><h4 class="h6">小包裝與試飲</h4><p class="small text-secondary mb-0">迷你茶包、試飲組降低入門門檻，有助於帶動復購。</p></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="card card-tea h-100 p-3"><h4 class="h6">茶與生活提案</h4><p class="small text-secondary mb-0">茶具、香氛、茶點搭配與茶空間體驗，讓茶從單一商品延伸為生活風格。</p></div></div>
+    </div>
+    <div class="alert alert-warning mt-4 mb-0">
+      <strong>待補數據欄位：</strong>各茶種年度銷售額、通路占比、年增率、進出口量值。建議優先取自政府統計（如海關進出口統計、農業統計）及產業公會資料，並於每筆數據註明年度與來源。
+    </div>
+  </section>
+
+  <!-- 四、客群分析 -->
+  <section id="audience" class="mb-5">
+    <h2 class="section-title mb-2">四、客群分析</h2>
+    <p class="text-secondary mb-4">依生活型態與購買動機，整理五類主要客群，另加一類延伸客群。</p>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <span class="badge tag align-self-start mb-2">客群 A</span>
+        <h3 class="h5 text-clay">都會上班族・咖啡轉茶族</h3>
+        <p class="persona-meta">25–40 歲｜重效率、重體驗、常線上購物</p>
+        <ul class="small text-secondary mb-0">
+          <li>痛點：咖啡因過量、想要更健康的日常飲品</li><li>偏好：即飲茶、冷泡茶、低糖或無糖</li><li>最適茶種：綠茶、烏龍、花草調和茶</li><li>行銷切入：便利包裝、辦公室訂閱</li>
+        </ul></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <span class="badge tag align-self-start mb-2">客群 B</span>
+        <h3 class="h5 text-clay">健康養生族</h3>
+        <p class="persona-meta">35–60 歲｜重視生活品質與身體管理</p>
+        <ul class="small text-secondary mb-0">
+          <li>痛點：想找日常可長期飲用、口感溫和的茶</li><li>偏好：熟普洱、白茶、枸杞菊花等調和茶</li><li>最適茶種：白茶、熟普洱、黑茶</li><li>行銷切入：產地與製程透明、專業說明（避免誇大功效）</li>
+        </ul></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <span class="badge tag align-self-start mb-2">客群 C</span>
+        <h3 class="h5 text-clay">禮品與送禮需求者</h3>
+        <p class="persona-meta">30–60 歲｜節慶、長輩、商務往來</p>
+        <ul class="small text-secondary mb-0">
+          <li>痛點：怕選錯、需要有故事、包裝體面</li><li>偏好：精緻禮盒、有產地證明的高山茶</li><li>最適茶種：高山烏龍、白茶、龍井</li><li>行銷切入：節慶檔期、企業客製化包裝</li>
+        </ul></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <span class="badge tag align-self-start mb-2">客群 D</span>
+        <h3 class="h5 text-clay">資深茶友・收藏家</h3>
+        <p class="persona-meta">40 歲以上｜重品鑑、重產地與年份</p>
+        <ul class="small text-secondary mb-0">
+          <li>痛點：真偽與品質難辨、缺乏可信賴的通路</li><li>偏好：單欉、古樹、老茶、限量款</li><li>最適茶種：岩茶、老普洱、陳年白茶</li><li>行銷切入：製茶師故事、限量預購、品茗會</li>
+        </ul></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <span class="badge tag align-self-start mb-2">客群 E</span>
+        <h3 class="h5 text-clay">入門新手・Z 世代</h3>
+        <p class="persona-meta">18–28 歲｜重社群、重風格與拍照</p>
+        <ul class="small text-secondary mb-0">
+          <li>痛點：不懂茶、覺得門檻高、怕買錯</li><li>偏好：果香茶、奶茶底、設計感包裝</li><li>最適茶種：紅茶、花草茶、調飲用烏龍</li><li>行銷切入：短影音教學、聯名、小包裝試飲</li>
+        </ul></div></div>
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <span class="badge tag align-self-start mb-2">延伸客群</span>
+        <h3 class="h5 text-clay">旅遊・體驗型消費者</h3>
+        <p class="persona-meta">不限年齡｜重體驗、重話題</p>
+        <ul class="small text-secondary mb-0">
+          <li>痛點：想要深入了解茶，但缺少入口</li><li>偏好：茶園導覽、製茶體驗、茶點套餐</li><li>最適茶種：現採高山茶、在地特色茶</li><li>行銷切入：觀光套裝、在地伴手禮</li>
+        </ul></div></div>
+    </div>
+  </section>
+
+  <!-- 五、客群 × 茶種 -->
+  <section id="match" class="mb-5">
+    <h2 class="section-title mb-2">五、客群 × 茶種匹配矩陣</h2>
+    <p class="text-secondary mb-4">深綠為高度適合，金色為可以嘗試，灰色為較不適合。</p>
+    <div class="table-responsive">
+      <table class="table text-center align-middle bg-white rounded">
+        <thead class="table-success">
+          <tr><th class="text-start">茶種 \ 客群</th><th>A 上班族</th><th>B 養生族</th><th>C 送禮</th><th>D 收藏家</th><th>E 新手</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="text-start fw-semibold">綠茶</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-mid"></span>中</td><td><span class="fit-dot fit-mid"></span>中</td><td><span class="fit-dot fit-low"></span>低</td><td><span class="fit-dot fit-mid"></span>中</td></tr>
+          <tr><td class="text-start fw-semibold">白茶</td><td><span class="fit-dot fit-low"></span>低</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-low"></span>低</td></tr>
+          <tr><td class="text-start fw-semibold">烏龍（一般）</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-mid"></span>中</td><td><span class="fit-dot fit-mid"></span>中</td><td><span class="fit-dot fit-mid"></span>中</td><td><span class="fit-dot fit-mid"></span>中</td></tr>
+          <tr><td class="text-start fw-semibold">高山烏龍・岩茶</td><td><span class="fit-dot fit-low"></span>低</td><td><span class="fit-dot fit-mid"></span>中</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-low"></span>低</td></tr>
+          <tr><td class="text-start fw-semibold">紅茶</td><td><span class="fit-dot fit-mid"></span>中</td><td><span class="fit-dot fit-low"></span>低</td><td><span class="fit-dot fit-low"></span>低</td><td><span class="fit-dot fit-low"></span>低</td><td><span class="fit-dot fit-high"></span>高</td></tr>
+          <tr><td class="text-start fw-semibold">普洱・黑茶</td><td><span class="fit-dot fit-low"></span>低</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-mid"></span>中</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-low"></span>低</td></tr>
+          <tr><td class="text-start fw-semibold">花草・調和茶</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-high"></span>高</td><td><span class="fit-dot fit-mid"></span>中</td><td><span class="fit-dot fit-low"></span>低</td><td><span class="fit-dot fit-high"></span>高</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 六、沖泡參考 -->
+  <section id="brew" class="mb-5">
+    <h2 class="section-title mb-2">六、沖泡溫度參考（附錄）</h2>
+    <p class="text-secondary mb-4">一般建議水溫，實際仍依茶葉等級、外形與個人口味微調。</p>
+    <div class="card card-tea p-4">
+      <div class="mb-3"><div class="d-flex justify-content-between small"><span>綠茶</span><span>75–85°C</span></div><div class="progress" role="progressbar" aria-label="綠茶水溫" style="height:14px"><div class="progress-bar" style="width:40%; background:#9fc27f"></div></div></div>
+      <div class="mb-3"><div class="d-flex justify-content-between small"><span>白茶</span><span>85–90°C</span></div><div class="progress" role="progressbar" aria-label="白茶水溫" style="height:14px"><div class="progress-bar" style="width:48%; background:#b7c97a"></div></div></div>
+      <div class="mb-3"><div class="d-flex justify-content-between small"><span>烏龍茶</span><span>90–95°C</span></div><div class="progress" role="progressbar" aria-label="烏龍茶水溫" style="height:14px"><div class="progress-bar" style="width:58%; background:#d8c46a"></div></div></div>
+      <div class="mb-3"><div class="d-flex justify-content-between small"><span>紅茶</span><span>95–100°C</span></div><div class="progress" role="progressbar" aria-label="紅茶水溫" style="height:14px"><div class="progress-bar" style="width:72%; background:#d89a4a"></div></div></div>
+      <div><div class="d-flex justify-content-between small"><span>普洱・黑茶</span><span>95–100°C</span></div><div class="progress" role="progressbar" aria-label="普洱水溫" style="height:14px"><div class="progress-bar" style="width:72%; background:#8a4b2d"></div></div></div>
+      <p class="small text-secondary mt-3 mb-0">（長條長度為相對溫度示意，僅用於比較。）</p>
+    </div>
+  </section>
+
+  <!-- 七、各茶種最佳沖泡方式 -->
+  <section id="methods" class="mb-5">
+    <h2 class="section-title mb-2">七、各茶種最佳沖泡方式</h2>
+    <p class="text-secondary mb-4">以下為一般建議的茶水比、水溫、浸泡時間與器具。實際仍依茶葉等級、外形與個人口味調整，初次沖泡可由較保守的數值開始嘗試。</p>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <h3 class="h5 text-clay">綠茶</h3>
+        <p class="persona-meta mb-2">代表：龍井、碧螺春、煎茶</p>
+        <dl class="row small mb-0">
+          <dt class="col-5">茶水比</dt><dd class="col-7">3–4 g : 150 ml</dd>
+          <dt class="col-5">水溫</dt><dd class="col-7">75–85°C</dd>
+          <dt class="col-5">首泡時間</dt><dd class="col-7">1–2 分鐘</dd>
+          <dt class="col-5">沖泡次數</dt><dd class="col-7">2–3 泡，每泡縮短 20–30 秒</dd>
+          <dt class="col-5">建議器具</dt><dd class="col-7">玻璃杯、蓋碗、耐熱玻璃壺</dd>
+        </dl>
+        <p class="small text-secondary mt-2 mb-0"><strong>要點：</strong>水溫過高容易產生苦澀與焦味，不宜長時間悶泡。</p>
+      </div></div>
+
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <h3 class="h5 text-clay">白茶</h3>
+        <p class="persona-meta mb-2">代表：白毫銀針、白牡丹</p>
+        <dl class="row small mb-0">
+          <dt class="col-5">茶水比</dt><dd class="col-7">5 g : 150 ml</dd>
+          <dt class="col-5">水溫</dt><dd class="col-7">85–90°C</dd>
+          <dt class="col-5">首泡時間</dt><dd class="col-7">3–5 分鐘</dd>
+          <dt class="col-5">沖泡次數</dt><dd class="col-7">3–5 泡，後續逐泡延長</dd>
+          <dt class="col-5">建議器具</dt><dd class="col-7">蓋碗、耐熱玻璃杯、紫砂壺</dd>
+        </dl>
+        <p class="small text-secondary mt-2 mb-0"><strong>要點：</strong>白茶耐泡，口感會隨泡數逐步轉變，適合慢慢品嘗。</p>
+      </div></div>
+
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <h3 class="h5 text-clay">黃茶</h3>
+        <p class="persona-meta mb-2">代表：君山銀針、蒙頂黃芽</p>
+        <dl class="row small mb-0">
+          <dt class="col-5">茶水比</dt><dd class="col-7">3 g : 150 ml</dd>
+          <dt class="col-5">水溫</dt><dd class="col-7">80–85°C</dd>
+          <dt class="col-5">首泡時間</dt><dd class="col-7">2–3 分鐘</dd>
+          <dt class="col-5">沖泡次數</dt><dd class="col-7">2–3 泡</dd>
+          <dt class="col-5">建議器具</dt><dd class="col-7">玻璃杯、蓋碗</dd>
+        </dl>
+        <p class="small text-secondary mt-2 mb-0"><strong>要點：</strong>水溫宜略低於綠茶以上，避免澀感掩蓋甜香。</p>
+      </div></div>
+
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <h3 class="h5 text-clay">烏龍茶</h3>
+        <p class="persona-meta mb-2">代表：高山烏龍、凍頂、鐵觀音、岩茶</p>
+        <dl class="row small mb-0">
+          <dt class="col-5">茶水比</dt><dd class="col-7">7 g : 120–150 ml（功夫泡）</dd>
+          <dt class="col-5">水溫</dt><dd class="col-7">清香・高山 85–90°C<br>焙火・岩茶・鐵觀音 95–100°C</dd>
+          <dt class="col-5">首泡時間</dt><dd class="col-7">醒茶後首泡 10–20 秒</dd>
+          <dt class="col-5">沖泡次數</dt><dd class="col-7">6–8 泡以上，每泡增加 5–10 秒</dd>
+          <dt class="col-5">建議器具</dt><dd class="col-7">蓋碗、紫砂壺、公道杯</dd>
+        </dl>
+        <p class="small text-secondary mt-2 mb-0"><strong>要點：</strong>快速出湯才能保留層次，悶泡過久容易澀口。第一泡可快速沖洗，稱為醒茶。</p>
+      </div></div>
+
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <h3 class="h5 text-clay">紅茶</h3>
+        <p class="persona-meta mb-2">代表：祁門紅茶、阿薩姆、錫蘭紅茶</p>
+        <dl class="row small mb-0">
+          <dt class="col-5">茶水比</dt><dd class="col-7">2–3 g : 150 ml（調奶可略濃）</dd>
+          <dt class="col-5">水溫</dt><dd class="col-7">95–100°C</dd>
+          <dt class="col-5">首泡時間</dt><dd class="col-7">3–5 分鐘（調奶約 3 分鐘）</dd>
+          <dt class="col-5">沖泡次數</dt><dd class="col-7">1–2 泡</dd>
+          <dt class="col-5">建議器具</dt><dd class="col-7">耐熱玻璃壺、濾網、馬克杯</dd>
+        </dl>
+        <p class="small text-secondary mt-2 mb-0"><strong>要點：</strong>加奶前先把茶湯泡濃，調味比較穩定。</p>
+      </div></div>
+
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <h3 class="h5 text-clay">黑茶（普洱）</h3>
+        <p class="persona-meta mb-2">代表：熟普洱、生普洱</p>
+        <dl class="row small mb-0">
+          <dt class="col-5">茶水比</dt><dd class="col-7">7 g : 100–120 ml（蓋碗）</dd>
+          <dt class="col-5">水溫</dt><dd class="col-7">熟茶 95–100°C<br>生茶 90–95°C</dd>
+          <dt class="col-5">首泡時間</dt><dd class="col-7">醒茶後首泡 10–15 秒</dd>
+          <dt class="col-5">沖泡次數</dt><dd class="col-7">8–10 泡以上，後續逐泡延長</dd>
+          <dt class="col-5">建議器具</dt><dd class="col-7">紫砂壺、蓋碗</dd>
+        </dl>
+        <p class="small text-secondary mt-2 mb-0"><strong>要點：</strong>生茶較刺激，可適度降低水溫；熟茶可用較高水溫充分釋放醇厚感。</p>
+      </div></div>
+
+      <div class="col-md-6 col-lg-4"><div class="card card-tea h-100 p-3">
+        <h3 class="h5 text-clay">花草茶・調和茶</h3>
+        <p class="persona-meta mb-2">代表：洋甘菊、玫瑰、薄荷、枸杞紅棗</p>
+        <dl class="row small mb-0">
+          <dt class="col-5">茶水比</dt><dd class="col-7">2–3 g : 250 ml（或 1 包）</dd>
+          <dt class="col-5">水溫</dt><dd class="col-7">95–100°C</dd>
+          <dt class="col-5">浸泡時間</dt><dd class="col-7">5–10 分鐘，加蓋悶泡</dd>
+          <dt class="col-5">沖泡次數</dt><dd class="col-7">1 泡</dd>
+          <dt class="col-5">建議器具</dt><dd class="col-7">耐熱杯或壺、濾網、杯蓋</dd>
+        </dl>
+        <p class="small text-secondary mt-2 mb-0"><strong>要點：</strong>加蓋可保留香氣。洋甘菊可泡較久，薄荷則短時間即可，避免過澀或過苦。</p>
+      </div></div>
+    </div>
+
+    <div class="alert alert-warning mt-4 mb-0">
+      <strong>通用小技巧：</strong>水質以乾淨的軟水為佳；沖泡前先以熱水溫杯或溫壺；茶葉應密封避光、避濕保存。若出現苦澀，優先降低水溫或縮短時間。
+    </div>
+  </section>
+
+  <!-- 八、行動建議 -->
+  <section id="action" class="mb-4">
+    <h2 class="section-title mb-4">八、行動建議與規劃步驟</h2>
+    <ol class="list-unstyled">
+      <li class="d-flex gap-3 mb-3 card card-tea p-3"><span class="step-num">1</span><div><strong>確立主攻客群：</strong>建議先從「A 上班族」與「C 送禮」兩群切入，前者重復購、後者重客單價。</div></li>
+      <li class="d-flex gap-3 mb-3 card card-tea p-3"><span class="step-num">2</span><div><strong>建立產品線：</strong>入門（綠茶、花草）＋主力（烏龍、紅茶）＋精品（高山、白茶、普洱）三層結構。</div></li>
+      <li class="d-flex gap-3 mb-3 card card-tea p-3"><span class="step-num">3</span><div><strong>選定通路組合：</strong>線上電商為主要獲客，實體茶空間建立信任，節慶與企業團購提升營收高點。</div></li>
+      <li class="d-flex gap-3 mb-3 card card-tea p-3"><span class="step-num">4</span><div><strong>補足數據與來源：</strong>依第三、四節的待補欄位，蒐集並標註年度與來源，再做量化分析。</div></li>
+      <li class="d-flex gap-3 mb-3 card card-tea p-3"><span class="step-num">5</span><div><strong>內容與教育行銷：</strong>以產地故事、沖泡教學與品飲體驗降低新客門檻，避免不實或誇大的保健宣稱。</div></li>
+      <li class="d-flex gap-3 card card-tea p-3"><span class="step-num">6</span><div><strong>持續追蹤：</strong>每季檢視通路表現、客群回購率與新品接受度，滾動調整產品與檔期。</div></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="py-4 text-center small">
+  <div class="container">
+    茶葉全景導覽｜規劃版本 2026<br>
+    本頁為規劃與整理用途，市場數據請以官方統計與最新產業報告為準。
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>
