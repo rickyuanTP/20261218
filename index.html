@@ -8,15 +8,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #ECEBE4;
-    --paper-deep: #E2E0D5;
-    --ink: #1E2A22;
-    --ink-soft: #55605A;
-    --rule: #C9C7BA;
-    --leaf: #5B7A4B;
-    --oolong: #B7772E;
-    --black-tea: #6E3A24;
-    --liquor: #2A1A12;
+    --paper: #F2F0E2;
+    --paper-deep: #E4E4CC;
+    --ink: #2E3B27;
+    --ink-soft: #5E6B52;
+    --rule: #C7C8AC;
+    --leaf: #4E7340;
+    --oolong: #B8862F;
+    --black-tea: #7A4B2A;
+    --liquor: #3B2A1C;
+    --field: #4E7340;
+    --wheat: #D9B865;
+    --kraft: #F8F6EA;
   }
 
   /* 字型與基礎 */
@@ -38,14 +41,14 @@
   .nav-link:hover, .nav-link:focus-visible { color: var(--ink) !important; }
 
   /* 章節標題：只靠字級與細線，不做膠囊標籤 */
-  .section-head { border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 28px; }
+  .section-head { border-top: 3px solid var(--wheat); padding-top: 14px; margin-bottom: 28px; }
   .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0; }
   .section-head p { color: var(--ink-soft); margin: 10px 0 0; }
 
   /* 輪播 */
   .hero-carousel .carousel-item { height: 82vh; min-height: 440px; }
   .hero-carousel .slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
-  .hero-carousel .slide-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; padding-bottom: 12vh; background: rgba(30, 42, 34, .45); }
+  .hero-carousel .slide-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; padding-bottom: 12vh; background: linear-gradient(to top, rgba(46, 59, 39, .62), rgba(46, 59, 39, .18)); }
   .hero-carousel .carousel-caption { position: static; text-align: left; color: #fff; padding: 0; }
   .hero-carousel h2 { color: #fff; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.25; }
   .hero-carousel p { color: rgba(255,255,255,.92); font-size: clamp(1rem, 1.6vw, 1.15rem); max-width: 34em; }
@@ -65,6 +68,23 @@
   .scale-ticks div { border-left: 1px solid var(--ink); padding-left: 8px; }
   .scale-ticks div:first-child { border-left-width: 2px; }
 
+  /* 卡片輪播：每組三張，樣式比照首頁大圖輪播 */
+  .card-carousel { padding: 0 52px; }
+  .card-carousel .carousel-control-prev,
+  .card-carousel .carousel-control-next { width: 44px; top: 40%; opacity: 1; }
+  .card-carousel .carousel-control-prev { left: 0; }
+  .card-carousel .carousel-control-next { right: 0; }
+  .card-carousel .carousel-control-prev-icon,
+  .card-carousel .carousel-control-next-icon {
+    width: 40px; height: 40px; border-radius: 50%; background-color: var(--ink); background-size: 45%;
+  }
+  .card-carousel .carousel-indicators { position: static; justify-content: center; margin: 0 0 8px; }
+  .card-carousel .carousel-indicators [data-bs-target] {
+    width: 28px; height: 3px; border: 0; border-radius: 0; background: var(--ink); opacity: .25; margin: 0 4px;
+  }
+  .card-carousel .carousel-indicators .active { opacity: 1; }
+  .card-carousel .carousel-item { padding-top: 4px; }
+
   /* 通用：段落式條目，取代卡片 */
   .entry { border-top: 1px solid var(--rule); padding: 18px 0 22px; }
   .entry h3 { font-size: 1.2rem; margin-bottom: 4px; }
@@ -74,24 +94,17 @@
   .entry .label { font-weight: 500; }
 
   /* 卡片元件：只用於獨立條目（茶種、趨勢、客群、茶具店） */
-  #types .entry, #sales .entry, #audience .entry, #shops .entry {
+  #types .entry, #sales .entry, #audience .entry, #shops .entry, #methods .entry {
     height: 100%;
-    background: #F6F5EF;
+    background: var(--kraft);
     border: 1px solid var(--rule);
-    border-top: 4px solid var(--ink);
-    border-radius: 6px;
+    border-top: 4px solid var(--field);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(46, 59, 39, .06);
     padding: 20px 22px 22px;
   }
   #types .entry h3, #audience .entry h3, #shops .entry h3 { font-size: 1.15rem; }
   #shops .entry { border-top-color: var(--leaf); }
-  /* 茶種卡片的色條對應發酵程度 */
-  #types .row > div:nth-child(1) .entry { border-top-color: var(--leaf); }
-  #types .row > div:nth-child(2) .entry { border-top-color: #9DB685; }
-  #types .row > div:nth-child(3) .entry { border-top-color: #D8C46E; }
-  #types .row > div:nth-child(4) .entry { border-top-color: var(--oolong); }
-  #types .row > div:nth-child(5) .entry { border-top-color: var(--black-tea); }
-  #types .row > div:nth-child(6) .entry { border-top-color: var(--liquor); }
-  #types .row > div:nth-child(7) .entry { border-top-color: var(--ink-soft); }
   @media (hover: hover) {
     #types .entry:hover, #audience .entry:hover, #shops .entry:hover { box-shadow: 0 4px 14px rgba(30, 42, 34, .08); }
   }
@@ -102,7 +115,7 @@
 
   /* 表格 */
   .table { color: var(--ink); --bs-table-bg: transparent; border-color: var(--rule); }
-  .table thead th { font-weight: 500; border-bottom: 2px solid var(--ink); background: transparent; }
+  .table thead th { font-weight: 500; border-bottom: 2px solid var(--field); background: var(--paper-deep); }
   .table td, .table th { padding: 12px 14px; }
 
   /* 匹配點 */
@@ -112,7 +125,7 @@
   .fit-low { background: transparent; border: 1px solid var(--ink-soft); }
 
   /* 註記：左側細線，不做色塊 */
-  .note { border-left: 3px solid var(--oolong); padding: 4px 0 4px 16px; margin: 28px 0 0; color: var(--ink-soft); max-width: 70ch; }
+  .note { border-left: 4px solid var(--wheat); background: var(--kraft); border-radius: 0 12px 12px 0; padding: 12px 18px; margin: 28px 0 0; color: var(--ink-soft); max-width: 70ch; }
   .note strong { color: var(--ink); font-weight: 500; }
 
   /* 沖泡溫度 */
@@ -131,7 +144,8 @@
   .steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; gap: 8px; padding: 16px 0; border-top: 1px solid var(--rule); max-width: none; }
   .steps li::before { content: counter(s, decimal-leading-zero); font-family: "Noto Serif TC", serif; font-weight: 700; color: var(--oolong); }
 
-  footer { border-top: 2px solid var(--ink); color: var(--ink-soft); font-size: .9rem; }
+  footer { background: var(--field); color: #EEF1E2; font-size: .9rem; }
+  footer .container { padding-top: 8px; padding-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -821,5 +835,62 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // 將卡片群組轉為輪播：每組三張，茶種卡片依發酵程度上色
+  (function () {
+    var PER_SLIDE = 3;
+    var groups = [
+      { sel: '#types .row', accents: ['var(--leaf)', '#9DB685', '#D8C46E', 'var(--oolong)', 'var(--black-tea)', 'var(--liquor)', 'var(--ink-soft)'] },
+      { sel: '#sales .row' },
+      { sel: '#audience .row' },
+      { sel: '#shops .row', accents: ['var(--leaf)', 'var(--leaf)', 'var(--leaf)', 'var(--leaf)', 'var(--leaf)'] },
+      { sel: '#methods .row' }
+    ];
+    groups.forEach(function (g, n) {
+      var row = document.querySelector(g.sel);
+      if (!row) return;
+      var cards = Array.prototype.slice.call(row.children);
+      if (g.accents) {
+        cards.forEach(function (c, i) {
+          var e = c.querySelector('.entry');
+          if (e && g.accents[i]) e.style.borderTopColor = g.accents[i];
+        });
+      }
+      var id = 'cardCarousel' + n;
+      var total = Math.ceil(cards.length / PER_SLIDE);
+      var wrap = document.createElement('div');
+      wrap.className = 'carousel slide card-carousel';
+      wrap.id = id;
+      var inner = document.createElement('div');
+      inner.className = 'carousel-inner';
+      for (var s = 0; s < total; s++) {
+        var item = document.createElement('div');
+        item.className = 'carousel-item' + (s === 0 ? ' active' : '');
+        var r = document.createElement('div');
+        r.className = row.className;
+        cards.slice(s * PER_SLIDE, (s + 1) * PER_SLIDE).forEach(function (c) { r.appendChild(c); });
+        item.appendChild(r);
+        inner.appendChild(item);
+      }
+      wrap.appendChild(inner);
+      if (total > 1) {
+        var ind = '<div class="carousel-indicators">';
+        for (var k = 0; k < total; k++) {
+          ind += '<button type="button" data-bs-target="#' + id + '" data-bs-slide-to="' + k + '"' +
+                 (k === 0 ? ' class="active" aria-current="true"' : '') +
+                 ' aria-label="第 ' + (k + 1) + ' 組"></button>';
+        }
+        ind += '</div>';
+        wrap.insertAdjacentHTML('afterbegin', ind);
+        wrap.insertAdjacentHTML('beforeend',
+          '<button class="carousel-control-prev" type="button" data-bs-target="#' + id + '" data-bs-slide="prev">' +
+            '<span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">上一組</span></button>' +
+          '<button class="carousel-control-next" type="button" data-bs-target="#' + id + '" data-bs-slide="next">' +
+            '<span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">下一組</span></button>');
+      }
+      row.replaceWith(wrap);
+    });
+  })();
+</script>
 </body>
 </html>
